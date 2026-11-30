@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ETT §31 Fahrtvorbereitung – Quiz</title>
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-card: #131a26;
+      --bg-card-hover: #1a2436;
+      --bg-input: #0f1520;
+      --border: #253248;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #132036 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(19, 26, 38, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-color: transparent;
+      color: #06101a;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      min-height: 38px;
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .units-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .unit-card {
+      text-align: left;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .unit-card:hover, .unit-card:active {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .unit-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .unit-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-type {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin: 0 0 16px;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: #3b5278;
+      background: var(--bg-card-hover);
+    }
+
+    .option-item.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .option-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label {
+      font-size: 0.95rem;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-actions .btn {
+      flex: 1;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 12px 0 6px;
+    }
+
+    .score-percent {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .score-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-input);
+    }
+
+    .review-item.is-correct {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--success-bg);
+    }
+
+    .review-item.is-wrong {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--danger-bg);
+    }
+
+    .review-item.is-unverified {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--warn-bg);
+    }
+
+    .review-q {
+      font-weight: 650;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .review-line {
+      font-size: 0.86rem;
+      margin: 4px 0;
+      white-space: pre-line;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>ETT §31 Fahrtvorbereitung</h1>
+        <p id="headerSubtitle">Quiz-Trainer · Mobile Darkmode</p>
+      </div>
+      <button id="homeBtn" class="btn btn-ghost hidden" onclick="showMenu()">Einheiten</button>
+    </header>
+
+    <!-- Menü -->
+    <section id="menuView" class="card">
+      <h2 style="margin:0 0 6px; font-size:1.15rem;">Quiz-Einheit wählen</h2>
+      <p class="muted" style="margin:0 0 16px;">
+        Alle Fragen und Antworten 1:1 wörtlich aus Antworten3.pdf übernommen. Am Ende erhältst du deine Auswertung in Prozent.
+      </p>
+      <div class="units-grid">
+        <button class="unit-card" onclick="startUnit(0, 30)">
+          <span class="unit-title">Einheit 1</span>
+          <span class="unit-meta">Fragen 1 – 30 · 30 Fragen</span>
+        </button>
+        <button class="unit-card" onclick="startUnit(30, 56)">
+          <span class="unit-title">Einheit 2</span>
+          <span class="unit-meta">Fragen 31 – 56 · 26 Fragen</span>
+        </button>
+        <button class="unit-card" onclick="startUnit(0, 56)" style="grid-column: 1 / -1;">
+          <span class="unit-title">Gesamtes PDF</span>
+          <span class="unit-meta">Fragen 1 – 56 · Alle Fragen</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quizView" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressText">Frage 1 von 30</span>
+          <span id="answeredText">0 beantwortet</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badges">
+          <span id="qNumberBadge" class="badge">Seite 1/57</span>
+          <span id="qIdBadge" class="badge">FrageID: 3941</span>
+          <span id="qTypeBadge" class="badge badge-type">Multiple Choice</span>
+        </div>
+
+        <p id="questionText" class="question-text"></p>
+        <div id="answerContainer"></div>
+
+        <div class="nav-actions">
+          <button id="prevBtn" class="btn" onclick="prevQuestion()">Zurück</button>
+          <button id="nextBtn" class="btn btn-primary" onclick="nextOrFinish()">Weiter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <section id="resultView" class="hidden">
+      <div class="card score-hero">
+        <div id="scorePercent" class="score-percent">0%</div>
+        <div id="scoreSub" class="score-sub"></div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartCurrentUnit()">Einheit wiederholen</button>
+          <button class="btn" onclick="showMenu()">Andere Einheit</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:1rem;">Detailauswertung</h3>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Fragen & Antworten 1:1 wörtlich aus Antworten3.pdf (Seiten 1–56)
+    const QUESTIONS = [
+      {
+        page: 1, id: "3941", type: "Multiple Choice",
+        q: "Wann wird ein Zub-Auftrag ausgestellt?",
+        options: [
+          { text: "bei P-Zügen, die länger als die angegebenen Bahnsteiglängen gem. Streckenliste bzw. LA sind, sofern dort ein \"Vorziehen\" vorgesehen ist", correct: null },
+          { text: "bei Mangel an Mg-Bremsen", correct: null },
+          { text: "bei Mangel an Bremshunderstel", correct: null },
+          { text: "bei Ausfall von Lautsprecher im Zug", correct: null },
+          { text: "bei Mangel an Festhaltebremshunderstel", correct: null }
+        ]
+      },
+      {
+        page: 2, id: "3962", type: "Single Choice",
+        q: "Welche Bedeutung hat diese Fahrzeuganschrift?",
+        options: [
+          { text: "18 adrige Fernsteuerung- und Informationsleitung, Fernsteuerung der Türschließung, Fernsteuerung der Beleuchtung.", correct: true },
+          { text: "13 adrige Fernsteuerung- und Informationsleitung, Fernsteuerung der Türschließung, Fernsteuerung der Beleuchtung.", correct: false }
+        ]
+      },
+      {
+        page: 3, id: "4374", type: "Single Choice",
+        q: "Was bedeutet im Fahrplan ein \"A\" vor der Zugnummer?",
+        options: [
+          { text: "Zug fährt nur Montag bis Freitag", correct: null },
+          { text: "Anschlußzug", correct: null },
+          { text: "Angebotstrasse", correct: null },
+          { text: "Zuglauf über Alternativstrecke", correct: null },
+          { text: "Alternativfahrplan", correct: null }
+        ]
+      },
+      {
+        page: 4, id: "4373", type: "Single Choice",
+        q: "Die erforderlichen Bremshundertstel für einen Zug sind ersichtlich aus?",
+        options: [
+          { text: "dem Zugverzeichnis für Bf-Mitarbeiter", correct: null },
+          { text: "dem Kopf des Fahrplan", correct: null },
+          { text: "der S- Tabelle", correct: null },
+          { text: "der Streckenliste", correct: null }
+        ]
+      },
+      {
+        page: 5, id: "4389", type: "Single Choice",
+        q: "In welcher Unterlage informieren Sie sich über Streckenabschnitte mit Nachschiebeverbot bzw. Nachschiebeeinschränkungen?",
+        options: [
+          { text: "Fahrplan", correct: null },
+          { text: "Streckenliste", correct: null },
+          { text: "Zugbildeplan", correct: null }
+        ]
+      },
+      {
+        page: 6, id: "3914", type: "Single Choice",
+        q: "Wie sind nicht lauffähige Fahrzeuge gekennzeichnet?",
+        options: [
+          { text: "Mit dem Grünzettel", correct: false },
+          { text: "Mit dem Blauzettel", correct: false },
+          { text: "Mit dem Gelbzettel", correct: false },
+          { text: "Mit dem Rotzettel", correct: true }
+        ]
+      },
+      {
+        page: 7, id: "3911", type: "Multiple Choice",
+        q: "Aus welchen betrieblichen Unterlagen kann man ersehen, wie weit sich der Zugleitbereich (ZLB) erstreckt?",
+        options: [
+          { text: "Aus der Betriebsstellenbeschreibung (BSB)", correct: true },
+          { text: "Aus den Fahrplanhilfstafeln", correct: false },
+          { text: "Aus dem Zugverzeichnis für Zugleitbereiche", correct: false },
+          { text: "Aus der Streckenliste", correct: true }
+        ]
+      },
+      {
+        page: 8, id: "4340", type: "Multiple Choice",
+        q: "In welcher Unterlage sind die planmäßig abzusperrenden Wagen verlautbart?",
+        options: [
+          { text: "Zugbildeplan", correct: true },
+          { text: "Regelwerk 30.01 (V3)", correct: false },
+          { text: "Streckenliste", correct: false },
+          { text: "Fahrplan Zugführer", correct: false }
+        ]
+      },
+      {
+        page: 9, id: "4475", type: "Single Choice",
+        q: "Welcher Wert wird bei einem beladenen Fahrradtransportwagen als Gewicht der Ladung gerechnet, wenn dieser für die Beförderung von Fahrrädern vorgesehen ist?",
+        options: [
+          { text: "Pro Fahrrad 10 Kg", correct: null },
+          { text: "10t", correct: null },
+          { text: "5t", correct: null },
+          { text: "Pro Fahrrad 5 Kg", correct: null },
+          { text: "1t", correct: null }
+        ]
+      },
+      {
+        page: 10, id: "4342", type: "Single Choice",
+        q: "Welche Bedingungen muss ein Wagenzug, bei einer Fahrplangeschwindigkeit über 140 km/h ohne LZB/ETCS erfüllen?",
+        options: [
+          { text: "Jeder zweite Wagen im Zugverband muss eine taugliche Mg-Bremse haben", correct: null },
+          { text: "Mg- Bremsen sind nicht erforderlich", correct: null },
+          { text: "Alle Wagen müssen eine taugliche Mg- Bremse haben", correct: null },
+          { text: "Die Hälfte der Wagen, aber mindestens 3 Wagen, müssen eine taugliche Mg- Bremse haben", correct: null }
+        ]
+      },
+      {
+        page: 11, id: "4380", type: "Single Choice",
+        q: "In welcher Unterlage ist die Bahnsteiglänge ersichtlich?",
+        options: [
+          { text: "Zugbegleiter Handbuch", correct: false },
+          { text: "Fahrplan", correct: false },
+          { text: "Streckenliste", correct: true },
+          { text: "ÖBB 40", correct: false }
+        ]
+      },
+      {
+        page: 12, id: "4477", type: "Single Choice",
+        q: "Wem werden Abweichungen in der ReMIs Liste gemeldet?",
+        options: [
+          { text: "Dem Teamleiter", correct: null },
+          { text: "Dem Knotenlogistiker", correct: null },
+          { text: "Dem ZUB-Disponenten", correct: null },
+          { text: "Dem Noko", correct: null }
+        ]
+      },
+      {
+        page: 13, id: "4388", type: "Single Choice",
+        q: "Wo ist die Belastungstafel für Züge ersichtlich?",
+        options: [
+          { text: "im Zugbildeplan A oder B", correct: null },
+          { text: "Im Kopf des Fahrplan", correct: null },
+          { text: "In der Streckenliste Spalte 1", correct: null },
+          { text: "in der S- Tabelle", correct: null }
+        ]
+      },
+      {
+        page: 14, id: "3957", type: "Single Choice",
+        q: "An welcher Ziffer der Fahrzeugnummer ist die Lauffähigkeit ersichtlich?",
+        options: [
+          { text: "8te Ziffer", correct: null },
+          { text: "7te Ziffer", correct: null },
+          { text: "5te Ziffer", correct: null },
+          { text: "6te Ziffer", correct: null }
+        ]
+      },
+      {
+        page: 15, id: "3940", type: "Single Choice",
+        q: "Wer stellt einen Zub-Auftrag aus?",
+        options: [
+          { text: "der Verkehrsleiter in der VLS", correct: null },
+          { text: "der Triebfahrzeugführer", correct: null },
+          { text: "der Fahrdienstleiter", correct: null },
+          { text: "der Zgf bzw. Zugvorbereiter", correct: null },
+          { text: "der Betriebsmanager", correct: null }
+        ]
+      },
+      {
+        page: 16, id: "3958", type: "Single Choice",
+        q: "Aus welchen Ziffern ist die Bahnverwaltung ersichtlich?",
+        options: [
+          { text: "5+6 Ziffer", correct: null },
+          { text: "7+8 Ziffer", correct: null },
+          { text: "1+2 Ziffer", correct: null },
+          { text: "3+4 Ziffer", correct: null }
+        ]
+      },
+      {
+        page: 17, id: "3925", type: "Multiple Choice",
+        q: "Wann ist Nachschieben zulässig?",
+        options: [
+          { text: "Die Streckenliste kann ergänzende Bestimmungen enthalten.", correct: true },
+          { text: "Bei Gefälle über 1 Promille.", correct: false },
+          { text: "Bei Geschwindigkeiten unter 120km/h.", correct: false },
+          { text: "Wenn es laut Streckenliste nicht verboten ist.", correct: true }
+        ]
+      },
+      {
+        page: 18, id: "4476", type: "Single Choice",
+        q: "Verwendung des ZUB-Auftrages.\nWann gilt ein Zug als überlang?",
+        options: [
+          { text: "Wenn der Zug länger ist als die zu befahrenen Bahnsteigkanten der Haltebahnhöfe und Haltestellen", correct: true },
+          { text: "Züge mit mehr als 80 Achsen", correct: false },
+          { text: "Züge über 450 Meter", correct: false }
+        ]
+      },
+      {
+        page: 19, id: "4182", type: "Multiple Choice",
+        q: "Wie wird der Betriebszustand von Fahrzeugen unterschieden?",
+        options: [
+          { text: "einsatzbereit.", correct: null },
+          { text: "nicht lauffähig.", correct: null },
+          { text: "betriebsfähig.", correct: null },
+          { text: "überstellfähig.", correct: null },
+          { text: "lauffähig.", correct: null }
+        ]
+      },
+      {
+        page: 20, id: "3964", type: "Single Choice",
+        q: "Welche Bedeutung hat diese Fahrzeuganschrift am Güterwagen?",
+        options: [
+          { text: "Handbremse vom Boden aus bedienbar", correct: true },
+          { text: "Gewicht der Ladung in Tonnen.", correct: false },
+          { text: "Fahrzeug mit Bremserstand.", correct: false }
+        ]
+      },
+      {
+        page: 21, id: "4489", type: "Multiple Choice",
+        q: "Welche Informationen kann man aus der ZUB LA entnehmen?",
+        options: [
+          { text: "Provisorischer Bahnsteig 1/2 zwischen Gleis 8 und Gleis 10 in Betrieb", correct: false },
+          { text: "Spalte 5, gültig ab bzw. gültig bis", correct: true },
+          { text: "Mindestbremshundertstel", correct: false },
+          { text: "Änderung zur Streckenliste. Bahnsteig 3 rechts neben Gleis 1 mit 220 m in Betrieb", correct: false }
+        ]
+      },
+      {
+        page: 22, id: "4386", type: "Single Choice",
+        q: "In welcher Unterlage können Sie feststellen, ob Sie sich in einem NBÜ-Bereich befinden?",
+        options: [
+          { text: "Bremsregelwerk der PV AG", correct: null },
+          { text: "Streckenliste", correct: null },
+          { text: "Zugbegleiter La", correct: null }
+        ]
+      },
+      {
+        page: 23, id: "4426", type: "Single Choice",
+        q: "Was bedeutet dieses Symbol in Fahrplan?",
+        options: [
+          { text: "Halt darf entfallen", correct: null },
+          { text: "Vereinigen", correct: null },
+          { text: "Umfahren", correct: null }
+        ]
+      },
+      {
+        page: 24, id: "3959", type: "Single Choice",
+        q: "Was ist aus dieser Fahrzeuganschrift ersichtlich?",
+        options: [
+          { text: "2.Klasse, Länger als 24,5 Meter, Abteilwagen, Energieversorgung über Zugsammelschiene.", correct: null },
+          { text: "2.Klasse, Länger als 24,5 Meter, Wagen mit Gepäckabteil, Energieversorgung über Zugsammelschiene.", correct: null },
+          { text: "2.Klasse, Länger als 24,5 Meter, Mittelgang, Energieversorgung über Zugsammelschiene.", correct: null }
+        ]
+      },
+      {
+        page: 25, id: "3967", type: "Single Choice",
+        q: "Woraus setzt sich die Wagenzuglänge zusammen?",
+        options: [
+          { text: "Summe aller zu befördernden Wagen ohne Triebfahrzeuge.", correct: null },
+          { text: "Summe aller aufgesperrten Wagen.", correct: null },
+          { text: "Summe aller zu befördernden Fahrzeuge ausgenommen aller arbeitenden Triebfahrzeuge.", correct: null },
+          { text: "Summe aller zu befördernden Fahrzeuge ohne Triebfahrzeuge.", correct: null }
+        ]
+      },
+      {
+        page: 26, id: "4341", type: "Single Choice",
+        q: "An wem wird \"Abschluss aller Arbeiten\" nach Beendigung der Vorbereitungsarbeiten beim Zug gemeldet?",
+        options: [
+          { text: "An den Tfzf", correct: true },
+          { text: "An die VLS", correct: false },
+          { text: "An den FDL", correct: false },
+          { text: "An den Knotenlogistiker", correct: false }
+        ]
+      },
+      {
+        page: 27, id: "3944", type: "Single Choice",
+        q: "Um welchen Fahrplan handelt es sich im beigefügten Bild?",
+        options: [
+          { text: "Musterfahrplan", correct: null },
+          { text: "Fahrplanmuster", correct: null }
+        ]
+      },
+      {
+        page: 28, id: "3929", type: "Single Choice",
+        q: "Die Zugbegleiter La enthält...?",
+        options: [
+          { text: "wann ein schriftlicher Befehl zu erwarten ist", correct: false },
+          { text: "alle Eintragungen, wie die La für Tfzf", correct: false },
+          { text: "die für die Zub notwendigen Vorschreibungen.", correct: true }
+        ]
+      },
+      {
+        page: 29, id: "3917", type: "Single Choice",
+        q: "Wer ist für die Zugbildung zuständig?",
+        options: [
+          { text: "Der Produktionsvorbereiter-Plan oder Ad hoc (PvP; PvA)", correct: false },
+          { text: "Die Verkehrsleitung Schiene.", correct: false },
+          { text: "Der Infrastrukturbetreiber", correct: false },
+          { text: "Das jeweilige EVU", correct: true }
+        ]
+      },
+      {
+        page: 30, id: "3963", type: "Single Choice",
+        q: "Welche Bedeutung hat diese Fahrzeuganschrift?",
+        options: [
+          { text: "Achtung: Automatisches Erden beim öffnen des Schaltschranks.", correct: null },
+          { text: "Ablaufberg befahren verboten.", correct: null },
+          { text: "Warnzeichen für spannungsführende Teile.", correct: null }
+        ]
+      },
+      {
+        page: 31, id: "3932", type: "Single Choice",
+        q: "In welcher Spalte ist ersichtlich, ob das Vorziehen möglich ist?",
+        options: [
+          { text: "Spalte 3", correct: null },
+          { text: "Spalte 5", correct: null },
+          { text: "Spalte 4", correct: null }
+        ]
+      },
+      {
+        page: 32, id: "3915", type: "Single Choice",
+        q: "Welches TFZ wird auf der Abbildung als führendes Zug-TFZ bezeichnet?",
+        options: [
+          { text: "TFZ 2", correct: null },
+          { text: "TFZ 1", correct: null },
+          { text: "TFZ 3", correct: null }
+        ]
+      },
+      {
+        page: 33, id: "3928", type: "Single Choice",
+        q: "Wie lautet der Text zur fachgerechten Inbetriebnahme des Zuges laut Handbuch für Zugbegleiter?",
+        options: [
+          { text: "Der WEL / KL organisiert die Inbetriebnahme des Zuges so, dass ein sicherer und pünktlicher Bahnbetrieb gewährleistet ist. Er erstellt alle notwendigen Zugpapiere und übergibt diese, wenn er den Zug nicht bis zum Endbahnhof begleitet, dem übernehmenden Zugchef.", correct: null },
+          { text: "Der Zugschaffner organisiert die Inbetriebnahme des Zuges so, dass ein sicherer und pünktlicher Bahnbetrieb gewährleistet ist. Er erstellt alle notwendigen Zugpapiere und übergibt diese, wenn er den Zug nicht bis zum Endbahnhof begleitet, dem übernehmenden Zugchef.", correct: null },
+          { text: "Der Zugchef organisiert die Inbetriebnahme des Zuges so, dass ein sicherer und pünktlicher Bahnbetrieb gewährleistet ist. Er erstellt alle notwendigen Zugpapiere und übergibt diese, wenn er den Zug nicht bis zum Endbahnhof begleitet, dem übernehmenden Zugchef.", correct: null }
+        ]
+      },
+      {
+        page: 34, id: "3912", type: "Single Choice",
+        q: "Welcher Wert wird bei einer tauglichen Handbremse angerechnet?",
+        options: [
+          { text: "Gesamtgewicht", correct: null },
+          { text: "Das Gesamtgewicht in kN, max. der angeschriebene Wert der Festhaltekraft in kN.", correct: null },
+          { text: "Max angeschriebener Wert", correct: null },
+          { text: "Eigengewicht", correct: null }
+        ]
+      },
+      {
+        page: 35, id: "3936", type: "Single Choice",
+        q: "Bei welchen Zügen muss geprüft werden ob die 32ax Regelung anzuwenden ist?",
+        options: [
+          { text: "Bei Zügen über 32ax It. Anweisung", correct: true },
+          { text: "Bei Zügen ab 32ax", correct: false },
+          { text: "Bei Zügen bis 32ax", correct: false }
+        ]
+      },
+      {
+        page: 36, id: "4478", type: "Single Choice",
+        q: "Was bedeutet die Abkürzung La?",
+        options: [
+          { text: "Übersicht von Baustellenfahrordnungen", correct: null },
+          { text: "Übersicht der zulässigen Geschwindigkeiten", correct: null },
+          { text: "Übersicht über Langsamfahrstellen und Besonderheiten", correct: true }
+        ]
+      },
+      {
+        page: 37, id: "4423", type: "Single Choice",
+        q: "Was bedeutet dieses Symbol in Fahrplan?",
+        options: [
+          { text: "nicht veröffentlichter Aufenthalt", correct: null },
+          { text: "Betriebsaufenthalt", correct: null },
+          { text: "Bedarfsaufenthalt", correct: null }
+        ]
+      },
+      {
+        page: 38, id: "3923", type: "Single Choice",
+        q: "Welches Bremsgewicht wird beim Triebfahrzeug im Reisezug angerechnet?",
+        options: [
+          { text: "Bei Vmax über 140 km/h der maximal angeschriebene Wert mit E-Bremse, wenn ausreichend taugliche Mg-Bremsen im Zugverband vorhanden sind.", correct: null },
+          { text: "immer R+E 160 bzw. R+E Bremse", correct: null },
+          { text: "Das gemäß Bremsstellung eingestellte Bremsgewicht (ohne E-Bremse)", correct: null }
+        ]
+      },
+      {
+        page: 39, id: "3916", type: "Single Choice",
+        q: "In welcher Einheit werden die Bremshundertstel angegeben?",
+        options: [
+          { text: "Prozent", correct: true },
+          { text: "Meter", correct: false },
+          { text: "Tonnen", correct: false },
+          { text: "Promille", correct: false }
+        ]
+      },
+      {
+        page: 40, id: "3920", type: "Single Choice",
+        q: "Welcher Wert wird als Bremsgewicht bei einer unleserlichen Bremsanschrift gerechnet?",
+        options: [
+          { text: "Der höchste Wert aus dem Lastgrenzenraster", correct: false },
+          { text: "Pro Achse 5 Tonnen", correct: false },
+          { text: "Das Eigengewicht", correct: true },
+          { text: "Der auf 2 Achsen entfallende Anteil des Gesamtgewichtes, maximal 24 Tonnen", correct: false },
+          { text: "80% des Eigengewichtes", correct: false }
+        ]
+      },
+      {
+        page: 41, id: "3945", type: "Multiple Choice",
+        q: "Aus welcher Unterlage ist die Länge der Bahnhofsgleise ersichtlich?",
+        options: [
+          { text: "S- Tabelle", correct: false },
+          { text: "Fahrplanhilfstafel", correct: false },
+          { text: "Bsb", correct: true },
+          { text: "Streckenliste", correct: null }
+        ]
+      },
+      {
+        page: 42, id: "3968", type: "Multiple Choice",
+        q: "Welches Gewicht wird bei Autotransportwagen (DDm) gerechnet?",
+        options: [
+          { text: "Ohne Fahrzeuge: Eigengewicht.", correct: null },
+          { text: "Mit Fahrzeugen: Eigengewicht + 2 Tonnen pro PKW und 0,5 Tonnen pro Motorrad.", correct: null },
+          { text: "Mit Fahrzeugen: Eigengewicht + 15 Tonnen Ladegewicht.", correct: null },
+          { text: "Ohne Fahrzeuge: Angeschriebenes Gesamtgewicht.", correct: null }
+        ]
+      },
+      {
+        page: 43, id: "3937", type: "Multiple Choice",
+        q: "Welche Besonderheit tritt ein wenn der Zug rein aus ÖBB Reisezugwagen besteht?",
+        options: [
+          { text: "Bei Wagen mit ausgeschalteten Bremsen oder ausgeschalteten Schnellbremsbeschleuniger gelangt die 32Ax Regel zur Anwendung.", correct: null },
+          { text: "Werden bei railjet / ÖBB Reisezugwagen die Bremsen in P-Stellung gebracht, gelangt die 32ax nicht zur Anwendung", correct: null },
+          { text: "Ausgeschaltete Bremsen werden nicht berücksichtigt", correct: null }
+        ]
+      },
+      {
+        page: 44, id: "3953", type: "Multiple Choice",
+        q: "Wann darf der \"rote\" R-Wert bzw. R+Mg Wert angerechnet werden?",
+        options: [
+          { text: "Wenn maximal 1 Wagen im Zugverband und/oder weniger als 3 Wagen am Zugschluss ohne Schnellbremsbeschleuniger eingereiht sind", correct: null },
+          { text: "nur bei tauglicher Handbremse.", correct: null },
+          { text: "nur bei tauglichem Schnellbremsbeschleuniger", correct: null },
+          { text: "bis 32 Achsen immer", correct: null }
+        ]
+      },
+      {
+        page: 45, id: "3943", type: "Single Choice",
+        q: "Darf das Bremsgewicht mit R+E eines TFZ bei der Bremsberechnung angerechnet werden?",
+        options: [
+          { text: "Nein", correct: true },
+          { text: "Immer", correct: false },
+          { text: "Ja, bei Zügen über 140 km/h: wenn die Hälfte der Reisezugwagen eine taugliche Mg-Bremse hat; mindestens aber 3 Mg-Bremsen müssen im Zugverband vorhanden sein", correct: false },
+          { text: "Nur bei np-Zügen unter 800 Tonnen Wagenzuggewicht", correct: false },
+          { text: "nur bei p-Zügen", correct: false }
+        ]
+      },
+      {
+        page: 46, id: "3952", type: "Single Choice",
+        q: "Wie lang darf ein P-Zug maximal gebildet werden?",
+        options: [
+          { text: "650 Meter", correct: null },
+          { text: "500 Meter", correct: null },
+          { text: "450 Meter", correct: null },
+          { text: "700 Meter", correct: null }
+        ]
+      },
+      {
+        page: 47, id: "3966", type: "Multiple Choice",
+        q: "Welche Bedeutung hat diese Fahrzeuganschrift am Güterwagen?",
+        options: [
+          { text: "Zulässiges Ladegewicht.", correct: null },
+          { text: "Vorhandener Laderaum in Kubikmeter.", correct: null },
+          { text: "Eigengewicht des Fahrzeuges.", correct: null },
+          { text: "Vorhandener Laderaum in Quadratmeter.", correct: null }
+        ]
+      },
+      {
+        page: 48, id: "4326", type: "Multiple Choice",
+        q: "Welche dieser Aussagen zum Rotzettel sind richtig?",
+        options: [
+          { text: "Dieser Gebrechenzettel wird bei betriebsgefährlichen Mängel an der Ladung oder Ladungssicherung angebracht.", correct: null },
+          { text: "Dieser Gebrechenzettel darf bei Erkennen eines Gebrechen auch durch den Zub angebracht werden.", correct: null },
+          { text: "Der Rotzettel kennzeichnet ein nicht lauffähiges Fahrzeug.", correct: null },
+          { text: "Diesen Gebrechenzettel darf bei Erkennen eines Gebrechens nur ein Wagenmeister anbringen.", correct: null },
+          { text: "Dieser Gebrechenzettel darf nur nach der Behebung des Mangels und der Beurteilung des Betriebszustandes des Fahrzeuges entfernt werden.", correct: null }
+        ]
+      },
+      {
+        page: 49, id: "3960", type: "Single Choice",
+        q: "Welche Bedeutung hat diese Abbildung am Fahrzeug?",
+        options: [
+          { text: "Durchgehende Steuerleitung über die Zugsammelschiene.", correct: null },
+          { text: "ep-Bremse mit Steuerung über UIC Kabel vorbereitet.", correct: null },
+          { text: "ep-Bremse mit Steuerung über UIC Kabel vollständig ausgerüstet.", correct: null }
+        ]
+      },
+      {
+        page: 50, id: "3913", type: "Multiple Choice",
+        q: "Worauf ist bei der Verwendung von mehreren Triebfahrzeugen zu achten?",
+        options: [
+          { text: "Die Reihung der Tfz (Zug-, Vorspann-, Zwischen-, Nachschiebe-Tfz) beim Zug wird durch deren bestmögliche Ausnutzung zur Beförderung des aktuellen Wagenzuggewichtes in der vereinbarten Trasse bestimmt.", correct: null },
+          { text: "Werden mehr als zwei Lokomotiven unmittelbar hintereinander gereiht, so ist die Vmax auf 120 km/h zu beschränken.", correct: null },
+          { text: "Alle zusätzlichen Tfz müssen am Zugschluß gereiht werden", correct: null }
+        ]
+      },
+      {
+        page: 51, id: "3919", type: "Single Choice",
+        q: "Wie lautet die Formel für die Ermittlung der vorhandenen Bremshundertstel?",
+        options: [
+          { text: "Festhaltebremsgewicht X 100: Wagenzuggewicht", correct: null },
+          { text: "Vorhandenes Gesamtzuggewicht X 100: Wagenzuggewicht", correct: null },
+          { text: "Vorhandenes Bremsgewicht: Wagenzuggewicht", correct: null },
+          { text: "Vorhandenes Gesamtzuggewicht X 100: Bremsgewicht", correct: null },
+          { text: "Vorhandenes Bremsgewicht X 100: Gesamtzuggewicht", correct: null }
+        ]
+      },
+      {
+        page: 52, id: "3946", type: "Single Choice",
+        q: "Wie lang darf ein nP-Zug maximal gebildet werden?",
+        options: [
+          { text: "750 Meter", correct: null },
+          { text: "333 Meter", correct: null },
+          { text: "700 Meter", correct: null },
+          { text: "450 Meter", correct: null }
+        ]
+      },
+      {
+        page: 53, id: "3924", type: "Single Choice",
+        q: "Welches Bremsgewicht wird bei geschleppten Triebfahrzeugen gerechnet?",
+        options: [
+          { text: "Bremsstellung \"P+E\"", correct: null },
+          { text: "Bremsstellung \"P\"", correct: null },
+          { text: "Bremsstellung \"G\"", correct: null },
+          { text: "Bremsstellung \"R+E\"", correct: null },
+          { text: "Bremsstellung \"R\"", correct: null }
+        ]
+      },
+      {
+        page: 54, id: "3961", type: "Single Choice",
+        q: "Welche Bedeutung hat diese Fahrzeuganschrift?",
+        options: [
+          { text: "Komposit-Bremsklotz", correct: true },
+          { text: "Scheibenbremse", correct: false },
+          { text: "Leisebremser", correct: false }
+        ]
+      },
+      {
+        page: 55, id: "3956", type: "Multiple Choice",
+        q: "Welche Bereiche umfasst die Zugvorbereitung?",
+        options: [
+          { text: "Ausfertigen bzw. Aktualisierung der Zugpapiere.", correct: true },
+          { text: "Die Bereitstellung von Fahrzeugen.", correct: false },
+          { text: "Erfassung von Zug, Fahrzeug und Sendungsdaten.", correct: true },
+          { text: "Belastungsüberprüfung und Bremsberechnung.", correct: true }
+        ]
+      },
+      {
+        page: 56, id: "3965", type: "Multiple Choice",
+        q: "Welche Bedeutung hat diese Fahrzeuganschrift am Fahrzeug?",
+        options: [
+          { text: "Fahrzeug hat auch schnellwirkende Bremse.", correct: null },
+          { text: "Fahrzeug mit automatischer Lastabbremsung.", correct: null },
+          { text: "Knorr-Bremse.", correct: null },
+          { text: "Maximal 72 Tonnen Bremsgewicht anrechenbar.", correct: null }
+        ]
+      }
+    ];
+
+    let activeSlice = [];
+    let currentIndex = 0;
+    let answers = {};
+    let lastRange = [0, 30];
+
+    const menuView = document.getElementById("menuView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const homeBtn = document.getElementById("homeBtn");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+
+    function showMenu() {
+      menuView.classList.remove("hidden");
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      homeBtn.classList.add("hidden");
+      headerSubtitle.textContent = "Quiz-Trainer · Mobile Darkmode";
+    }
+
+    function startUnit(start, end) {
+      lastRange = [start, end];
+      activeSlice = QUESTIONS.slice(start, end);
+      currentIndex = 0;
+      answers = {};
+
+      activeSlice.forEach((item, idx) => {
+        answers[idx] = item.type === "Multiple Choice" ? [] : null;
+      });
+
+      menuView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      homeBtn.classList.remove("hidden");
+      headerSubtitle.textContent = `Fragen ${start + 1}–${end} (${activeSlice.length})`;
+
+      renderQuestion();
+    }
+
+    function restartCurrentUnit() {
+      startUnit(lastRange[0], lastRange[1]);
+    }
+
+    function isAnswered(idx) {
+      const q = activeSlice[idx];
+      const a = answers[idx];
+      if (!q) return false;
+      if (q.type === "Single Choice") return a !== null && a !== undefined;
+      if (q.type === "Multiple Choice") return Array.isArray(a) && a.length > 0;
+      return false;
+    }
+
+    function updateProgress() {
+      const total = activeSlice.length;
+      document.getElementById("progressText").textContent = `Frage ${currentIndex + 1} von ${total}`;
+      const countAnswered = activeSlice.reduce((acc, _, i) => acc + (isAnswered(i) ? 1 : 0), 0);
+      document.getElementById("answeredText").textContent = `${countAnswered} beantwortet`;
+      document.getElementById("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    }
+
+    function renderQuestion() {
+      updateProgress();
+      const q = activeSlice[currentIndex];
+      const idx = currentIndex;
+
+      document.getElementById("qNumberBadge").textContent = `Seite ${q.page}/57`;
+      document.getElementById("qIdBadge").textContent = `FrageID: ${q.id}`;
+      document.getElementById("qTypeBadge").textContent = q.type;
+      document.getElementById("questionText").textContent = q.q;
+
+      const container = document.getElementById("answerContainer");
+      container.innerHTML = "";
+
+      const list = document.createElement("div");
+      list.className = "options-list";
+
+      if (q.type === "Single Choice") {
+        q.options.forEach((opt, oIdx) => {
+          const checked = answers[idx] === oIdx;
+          const row = document.createElement("label");
+          row.className = "option-item" + (checked ? " selected" : "");
+          row.innerHTML = `
+            <input type="radio" name="q_${idx}" ${checked ? "checked" : ""} />
+            <span class="option-label">${escapeHtml(opt.text)}</span>
+          `;
+          row.addEventListener("click", () => {
+            answers[idx] = oIdx;
+            renderQuestion();
+          });
+          list.appendChild(row);
+        });
+      } else {
+        const selectedArr = answers[idx] || [];
+        q.options.forEach((opt, oIdx) => {
+          const checked = selectedArr.includes(oIdx);
+          const row = document.createElement("label");
+          row.className = "option-item" + (checked ? " selected" : "");
+          row.innerHTML = `
+            <input type="checkbox" ${checked ? "checked" : ""} />
+            <span class="option-label">${escapeHtml(opt.text)}</span>
+          `;
+          row.addEventListener("click", (e) => {
+            e.preventDefault();
+            const current = new Set(answers[idx] || []);
+            if (current.has(oIdx)) current.delete(oIdx);
+            else current.add(oIdx);
+            answers[idx] = Array.from(current).sort((a, b) => a - b);
+            renderQuestion();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      container.appendChild(list);
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === activeSlice.length - 1 ? "Auswertung anzeigen" : "Weiter";
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextOrFinish() {
+      if (currentIndex < activeSlice.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function evaluateQuestion(q, userAns) {
+      const hasExplicitTrue = q.options.some(o => o.correct === true);
+      const anyNull = q.options.some(o => o.correct === null);
+
+      if (!hasExplicitTrue && anyNull) {
+        return {
+          status: "unverified",
+          expectedText: "Im PDF-Textauszug keine ☑-Markierung erkannt (ggf. Grafik/Lösungsblatt prüfen)",
+          userText: formatUserOptions(q, userAns)
+        };
+      }
+
+      const correctIndices = q.options
+        .map((o, i) => (o.correct === true ? i : -1))
+        .filter(i => i !== -1);
+
+      if (q.type === "Single Choice") {
+        const isOk = userAns !== null && correctIndices.includes(userAns);
+        return {
+          status: isOk ? "correct" : "wrong",
+          expectedText: correctIndices.map(i => q.options[i].text).join(" / "),
+          userText: formatUserOptions(q, userAns)
+        };
+      } else {
+        const chosen = Array.isArray(userAns) ? [...userAns].sort((a, b) => a - b) : [];
+        const target = [...correctIndices].sort((a, b) => a - b);
+        const isOk = chosen.length === target.length && chosen.every((v, i) => v === target[i]);
+        return {
+          status: isOk ? "correct" : "wrong",
+          expectedText: target.length ? target.map(i => q.options[i].text).join(" | ") : "Keine",
+          userText: formatUserOptions(q, chosen)
+        };
+      }
+    }
+
+    function formatUserOptions(q, ans) {
+      if (q.type === "Single Choice") {
+        return ans !== null && ans !== undefined && q.options[ans] ? q.options[ans].text : "Keine Auswahl";
+      }
+      if (!Array.isArray(ans) || ans.length === 0) return "Keine Auswahl";
+      return ans.map(i => q.options[i]?.text).filter(Boolean).join(" | ");
+    }
+
+    function showResult() {
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+
+      let correctCount = 0;
+      let gradableCount = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      activeSlice.forEach((q, idx) => {
+        const res = evaluateQuestion(q, answers[idx]);
+        if (res.status === "correct" || res.status === "wrong") {
+          gradableCount++;
+          if (res.status === "correct") correctCount++;
+        }
+
+        const item = document.createElement("div");
+        item.className = `review-item is-${res.status}`;
+        const statusLabel =
+          res.status === "correct" ? "Richtig" :
+          res.status === "wrong" ? "Falsch" : "Hinweis (PDF-Grafik)";
+
+        item.innerHTML = `
+          <div class="review-q">${idx + 1}. ${escapeHtml(q.q)} <span class="badge">${statusLabel}</span></div>
+          <div class="review-line"><strong>Deine Antwort:</strong> ${escapeHtml(res.userText)}</div>
+          <div class="review-line"><strong>Lösung / Info:</strong> ${escapeHtml(res.expectedText)}</div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      const percent = gradableCount > 0 ? Math.round((correctCount / gradableCount) * 100) : 0;
+      document.getElementById("scorePercent").textContent = `${percent}%`;
+      document.getElementById("scoreSub").textContent =
+        `${correctCount} von ${gradableCount} auswertbaren Fragen richtig (${activeSlice.length} Fragen gesamt)`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>

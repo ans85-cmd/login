@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ETT §29 Fahrzeugsicherung – Quiz</title>
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-card: #131a26;
+      --bg-card-hover: #1a2436;
+      --bg-input: #0f1520;
+      --border: #253248;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #132036 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(19, 26, 38, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-color: transparent;
+      color: #06101a;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      min-height: 38px;
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .units-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .unit-card {
+      text-align: left;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .unit-card:hover, .unit-card:active {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .unit-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .unit-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-type {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin: 0 0 16px;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: #3b5278;
+      background: var(--bg-card-hover);
+    }
+
+    .option-item.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .option-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label {
+      font-size: 0.95rem;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-actions .btn {
+      flex: 1;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 12px 0 6px;
+    }
+
+    .score-percent {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .score-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-input);
+    }
+
+    .review-item.is-correct {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--success-bg);
+    }
+
+    .review-item.is-wrong {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--danger-bg);
+    }
+
+    .review-item.is-unverified {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--warn-bg);
+    }
+
+    .review-q {
+      font-weight: 650;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .review-line {
+      font-size: 0.86rem;
+      margin: 4px 0;
+      white-space: pre-line;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>ETT §29 Fahrzeugsicherung</h1>
+        <p id="headerSubtitle">Quiz-Trainer · Mobile Darkmode</p>
+      </div>
+      <button id="homeBtn" class="btn btn-ghost hidden" onclick="showMenu()">Einheiten</button>
+    </header>
+
+    <!-- Menü -->
+    <section id="menuView" class="card">
+      <h2 style="margin:0 0 6px; font-size:1.15rem;">Quiz-Einheit wählen</h2>
+      <p class="muted" style="margin:0 0 16px;">
+        Alle Fragen und Antworten 1:1 wörtlich aus Antworten1.pdf übernommen. Am Ende erhältst du deine Auswertung in Prozent.
+      </p>
+      <div class="units-grid">
+        <button class="unit-card" onclick="startUnit(0, 30)">
+          <span class="unit-title">Einheit 1</span>
+          <span class="unit-meta">Fragen 1 – 30 · 30 Fragen</span>
+        </button>
+        <button class="unit-card" onclick="startUnit(30, 50)">
+          <span class="unit-title">Einheit 2</span>
+          <span class="unit-meta">Fragen 31 – 50 · 20 Fragen</span>
+        </button>
+        <button class="unit-card" onclick="startUnit(0, 50)" style="grid-column: 1 / -1;">
+          <span class="unit-title">Gesamtes PDF</span>
+          <span class="unit-meta">Fragen 1 – 50 · Alle Fragen</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quizView" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressText">Frage 1 von 30</span>
+          <span id="answeredText">0 beantwortet</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badges">
+          <span id="qNumberBadge" class="badge">Seite 1/51</span>
+          <span id="qIdBadge" class="badge">FrageID: 3859</span>
+          <span id="qTypeBadge" class="badge badge-type">Multiple Choice</span>
+        </div>
+
+        <p id="questionText" class="question-text"></p>
+        <div id="answerContainer"></div>
+
+        <div class="nav-actions">
+          <button id="prevBtn" class="btn" onclick="prevQuestion()">Zurück</button>
+          <button id="nextBtn" class="btn btn-primary" onclick="nextOrFinish()">Weiter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <section id="resultView" class="hidden">
+      <div class="card score-hero">
+        <div id="scorePercent" class="score-percent">0%</div>
+        <div id="scoreSub" class="score-sub"></div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartCurrentUnit()">Einheit wiederholen</button>
+          <button class="btn" onclick="showMenu()">Andere Einheit</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px; font-size:1rem;">Detailauswertung</h3>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Fragen & Antworten 1:1 wörtlich aus Antworten1.pdf (Seiten 1–50)
+    const QUESTIONS = [
+      {
+        page: 1, id: "3859", type: "Multiple Choice",
+        q: "Bei der vereinfachten Regel für das Sichern von Fahrzeugen ist in Neigungen von 0% bis 2,5% für je 200 m Wagenzuglänge wie zu sichern?",
+        options: [
+          { text: "je 200 Meter zwei Hemmschuhe Richtung Gefälle und zwei Hemmschuhe Richtung Steigung bei den schwersten Fahrzeugen.", correct: null },
+          { text: "je 200 Meter ein Hemmschuhe Richtung Gefälle und ein Hemmschuh Richtung Steigung bei den schwersten Fahrzeugen.", correct: null },
+          { text: "je 200 Meter drei Hemmschuhe Richtung Gefälle und ein Hemmschuh Richtung Steigung bei den schwersten Fahrzeugen.", correct: null },
+          { text: "je 200 Meter zwei Hemmschuhe Richtung Gefälle und ein Hemmschuh Richtung Steigung bei den schwersten Fahrzeugen.", correct: null }
+        ]
+      },
+      {
+        page: 2, id: "4488", type: "Single Choice",
+        q: "Nach dem Entfernen aller Hemmschuhe, sperrbarer Hemmschuhe und dem Lösen aller Feststellbremsen ist der Triebfahrzeugführer von dieser Tätigkeit mit welchem Wortlaut zu verständigen?",
+        options: [
+          { text: "\"Alle Sicherungsmittel für Zug xxx entfernt\"", correct: null },
+          { text: "\"Zug xxx Abfahrbereit\"", correct: null },
+          { text: "\"Sicherung für Zug ..... auf Gleis.. (ggf. in ...) aufgehoben\"", correct: null },
+          { text: "\"Alle Hemmschuhe entfernt\"", correct: null }
+        ]
+      },
+      {
+        page: 3, id: "3853", type: "Single Choice",
+        q: "Wer ist für die Sicherung stillstehender Fahrzeuge zuständig?",
+        options: [
+          { text: "der Mitarbeiter, der die Fahrzeuge abstellt", correct: true },
+          { text: "der Fahrdienstleiter", correct: false }
+        ]
+      },
+      {
+        page: 4, id: "3850", type: "Multiple Choice",
+        q: "Zur Sicherung von Fahrzeugen werden verwendet?",
+        options: [
+          { text: "Hemmschuhe", correct: true },
+          { text: "sperrbare Hemmschuhe", correct: false },
+          { text: "Federspeicherbremsen", correct: true },
+          { text: "Steine", correct: null },
+          { text: "Handbremsen", correct: null }
+        ]
+      },
+      {
+        page: 5, id: "4303", type: "Single Choice",
+        q: "Was wird beim Kuppeln zuerst verbunden und als letztes getrennt?",
+        options: [
+          { text: "Schraubenkupplung", correct: true },
+          { text: "HBL", correct: false },
+          { text: "UIC-Kabel", correct: false },
+          { text: "HLL", correct: false }
+        ]
+      },
+      {
+        page: 6, id: "4338", type: "Single Choice",
+        q: "Wie ist die Vorgangsweise bei fehlender Kenntnis des Gesamtgewichts?",
+        options: [
+          { text: "Sichern nach der vereinfachten Regel.", correct: true },
+          { text: "Rücksprache mit zuständigem Knotenlogistiker.", correct: false },
+          { text: "Alle vorhandenen Sicherungsmittel aus der näheren Umgebung einsetzen.", correct: false }
+        ]
+      },
+      {
+        page: 7, id: "3858", type: "Single Choice",
+        q: "Wer ist für die Sicherung von Triebfahrzeugen, Triebwagen/Triebzügen und Wendezügen zuständig?",
+        options: [
+          { text: "In besetzten Bahnhöfen der Fdl", correct: false },
+          { text: "Der Verschubleiter", correct: false },
+          { text: "Der Triebfahrzeugführer", correct: true },
+          { text: "Der Zugführer", correct: false }
+        ]
+      },
+      {
+        page: 8, id: "3879", type: "Single Choice",
+        q: "Bis zu welchem Gefälle ist ein Sichern nach der vereinfachten Regel zulässig?",
+        options: [
+          { text: "bis 20 Promille Gefälle", correct: false },
+          { text: "bis 10 Promille Gefälle", correct: false },
+          { text: "bis 15 Promille Gefälle", correct: true }
+        ]
+      },
+      {
+        page: 9, id: "3855", type: "Single Choice",
+        q: "Was wird bei Zügen gekuppelt?",
+        options: [
+          { text: "HLL, 24 Volt Kupplung, Schraubenkupplung, Wagenübergang, UIC Kupplung, Zugsammelschiene, Steuerstromleitung", correct: null },
+          { text: "HLL, HBL, Schraubenkupplung, NBÜ Kupplung, Wagenübergang, UIC Kupplung", correct: null },
+          { text: "HLL, HBL, Schraubenkupplung, Wagenübergang, UIC Kupplung, Zugsammelschiene.", correct: null },
+          { text: "Schraubenkupplung, HLL, HBL, Wagenübergang, Luftbremskopf, UIC Kupplung, Zugsammelschiene", correct: null }
+        ]
+      },
+      {
+        page: 10, id: "4330", type: "Multiple Choice",
+        q: "Sichern sie diese Wagengruppe! Das Gesamtgewicht ist nicht bekannt. Die Wagen werden in einem Bahnhof mit einer Neigung von 3%% abgestellt.",
+        options: [
+          { text: "2 Handbremsen", correct: null },
+          { text: "1 Hemmschuh Richtung Gefälle", correct: null },
+          { text: "2 Hemmschuhe Richtung Gefälle", correct: null },
+          { text: "3 Hemmschuhe Richtung Gefälle", correct: null },
+          { text: "Es darf nicht mit Handbremsen gesichert werden.", correct: null }
+        ]
+      },
+      {
+        page: 11, id: "4297", type: "Single Choice",
+        q: "Welche Schraubenkupplung ist beim Kuppeln von Wagenzug auf Triebfahrzeug zu verwenden?",
+        options: [
+          { text: "Grundsätzlich die des Wagens.", correct: true },
+          { text: "Grundsätzlich die des Tfz.", correct: false },
+          { text: "Es ist egal, mit welcher Schraubenkupplung gekuppelt wird.", correct: false }
+        ]
+      },
+      {
+        page: 12, id: "4293", type: "Single Choice",
+        q: "Die betriebliche Bedienung bzw. die Manipulation an Schienenfahrzeugen (z. B. Kuppeln usw.) darf ausschließlich von wem durchgeführt werden?",
+        options: [
+          { text: "Ausschließlich von betrieblich qualifizierten Mitarbeitern", correct: true },
+          { text: "Von allen ÖBB-MitarbeiterInnen", correct: false },
+          { text: "Jeder, wenn eine entsprechende Unterweisung erfolgt ist", correct: false }
+        ]
+      },
+      {
+        page: 13, id: "3863", type: "Single Choice",
+        q: "Stillstehende Fahrzeuge sind gegen unbeabsichtigte Bewegungen zu sichern. Wer ist für die Sicherung verantwortlich?",
+        options: [
+          { text: "Jener Mitarbeiter der die Fahrzeuge abstellt", correct: true },
+          { text: "Der Zugbegleiter", correct: false },
+          { text: "Der Fahrdienstleiter", correct: false },
+          { text: "Der Verschieber", correct: false },
+          { text: "Der Verschubleiter", correct: false }
+        ]
+      },
+      {
+        page: 14, id: "4301", type: "Single Choice",
+        q: "Wer darf im Regelfall die elektrische Zugheizeinrichtung bedienen?",
+        options: [
+          { text: "Fachkundige und unterwiesene Mitarbeiter des EVU.", correct: true },
+          { text: "Alle Mitarbeiter der ÖBB.", correct: false },
+          { text: "Nur der Triebfahrzeugführer.", correct: false },
+          { text: "Jeder, der damit beauftragt wird.", correct: false }
+        ]
+      },
+      {
+        page: 15, id: "4306", type: "Multiple Choice",
+        q: "Wie werden Fahrzeuge bei einer Neigung von 7,5% gesichert, wenn das Gesamtgewicht der Fahrzeuge nicht bekannt ist und diese im Bahnhof abgestellt werden?",
+        options: [
+          { text: "Je 4 Achsen 1 Hemmschuh.", correct: false },
+          { text: "Je 6 Achsen 1 Hemmschuh.", correct: false },
+          { text: "Es dürfen keine Handbremsen verwendet werden.", correct: true },
+          { text: "Alle vorhandenen Handbremsen.", correct: false }
+        ]
+      },
+      {
+        page: 16, id: "3866", type: "Single Choice",
+        q: "Welche Bestätigung des Triebfahrzeugführer ist vor dem Verbinden bzw. Trennen der elektrischen Heizkupplung abzuwarten?",
+        options: [
+          { text: "Heizung aus", correct: false },
+          { text: "Heizung ist ein", correct: false },
+          { text: "Heizung ist aus", correct: true },
+          { text: "Heizung ein", correct: false }
+        ]
+      },
+      {
+        page: 17, id: "4298", type: "Multiple Choice",
+        q: "Worauf ist beim Umgang mit UIC-Leitungen zu achten?",
+        options: [
+          { text: "Unbenutzte Kabel gehören in den Blinddosen ordnungsgemäß verwahrt.", correct: true },
+          { text: "Blinddosen muss keine besondere Beachtung geschenkt werden.", correct: false },
+          { text: "UIC-Kabel dürfen dem nächsten Kollegen zugeworfen werden.", correct: false },
+          { text: "Blinddosen ordentlich verschließen, um diese vor Feuchtigkeitseintritt zu schützen.", correct: null }
+        ]
+      },
+      {
+        page: 18, id: "4295", type: "Single Choice",
+        q: "Wenn mit Hemmschuhe gesichert wird, wieviel kN Festhaltekraft darf für einen Hemmschuh angerechnet werden?",
+        options: [
+          { text: "Der auf eine Achse entfallende Anteil des Gesamtgewichts x 2, jedoch max. 30 kN.", correct: null },
+          { text: "Gesamtgewicht x 2, jedoch max. 30 kN.", correct: null },
+          { text: "Der auf eine Achse entfallende Anteil des Gesamtgewichts x 2, jedoch max. 40 kN.", correct: null }
+        ]
+      },
+      {
+        page: 19, id: "4311", type: "Multiple Choice",
+        q: "Aus welchen Teilen besteht die Schraubenkupplung?",
+        options: [
+          { text: "Zughaken", correct: true },
+          { text: "Schwengel", correct: true },
+          { text: "Pufferteller", correct: false },
+          { text: "Bügel", correct: null }
+        ]
+      },
+      {
+        page: 20, id: "3856", type: "Multiple Choice",
+        q: "Wann darf die RK 900 verwendet werden?",
+        options: [
+          { text: "Beim Verschub", correct: true },
+          { text: "Bei nP Zügen", correct: false },
+          { text: "Bei P Zügen", correct: true },
+          { text: "Beim Verschub mit Funkfernsteuerung", correct: true },
+          { text: "Bei Nebenfahrten", correct: false }
+        ]
+      },
+      {
+        page: 21, id: "4304", type: "Multiple Choice",
+        q: "In welchen Fällen darf die Sicherung nicht von der äußersten Achse beginnen?",
+        options: [
+          { text: "zu Drehscheiben", correct: true },
+          { text: "zu Gleisbrückenwaagen", correct: false },
+          { text: "zu Sperrschuhe", correct: true },
+          { text: "zu abgestellten Wagengruppen", correct: false },
+          { text: "zu Schiebebühnen", correct: true }
+        ]
+      },
+      {
+        page: 22, id: "4337", type: "Multiple Choice",
+        q: "Wie sichert man die 3 abgebildeten Güterwagen mit je 2 Achsen bei einer Neigung von 6,5% nach der vereinfachten Sicherungsregel?",
+        options: [
+          { text: "Am leichtesten Fahrzeug sichern.", correct: null },
+          { text: "2 Hemmschuhe / Mindestsicherung ist zu beachten.", correct: null },
+          { text: "Je 4 Achsen 1 Hemmschuh.", correct: null },
+          { text: "1 Handbremse 1 Hemmschuh.", correct: null },
+          { text: "Je 6 Achsen 1 Hemmschuh.", correct: null },
+          { text: "Am schwersten Fahrzeug sichern.", correct: null }
+        ]
+      },
+      {
+        page: 23, id: "3860", type: "Single Choice",
+        q: "Bei der vereinfachten Regel für das Sichern von Fahrzeugen ist in Neigungen von 2,5% bis 5%% für je 200 m Länge der zu sichernden Wagengruppe, wie zu sichern?",
+        options: [
+          { text: "je 200 m Wagenzuglänge drei Hemmschuhe bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: null },
+          { text: "je 200 m Wagenzuglänge zwei Hemmschuhe bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: null },
+          { text: "je 200 m Wagenzuglänge ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: null }
+        ]
+      },
+      {
+        page: 24, id: "4472", type: "Single Choice",
+        q: "Wie müssen in unbesetzten, nicht fernbedienten Betriebsstellen, sowie in Bahnhöfen während der Dienstruhe, Fahrzeuge gesichert werden?",
+        options: [
+          { text: "Handbremsen", correct: null },
+          { text: "sperrbare Klemmkeile", correct: null },
+          { text: "Hemmschuhe", correct: null },
+          { text: "sperrbare Hemmschuhe", correct: null },
+          { text: "Sperrschuhe", correct: null }
+        ]
+      },
+      {
+        page: 25, id: "3876", type: "Multiple Choice",
+        q: "Welche Daten sind zum Errechnen der Festhaltekraft erforderlich?",
+        options: [
+          { text: "Das Eigengewicht der Fahrzeuge.", correct: false },
+          { text: "Masse des Zuges", correct: false },
+          { text: "Neigung", correct: true },
+          { text: "Die Länge des Zuges.", correct: false }
+        ]
+      },
+      {
+        page: 26, id: "4310", type: "Multiple Choice",
+        q: "Was versteht man unter straff kuppeln?",
+        options: [
+          { text: "Bei anderen Fahrzeugkombinationen (z. B. Güterzugwagen mit Tfz,..) ist max. 1,5 Spindelumdrehungen zulässig.", correct: null },
+          { text: "Bei Zügen sind die Schraubenkupplungen bei waagrechter Spindel und Berühren der Pufferteller soweit wie möglich anzuziehen, dabei sind zwischen Reisezugwagen, Reisezugwagen und Tfz oder Tfz max. 2 Spindelumrehungen zulässig.", correct: null },
+          { text: "Bei Zügen sind die Schraubenkupplungen bei waagrechter Spindel und berühren der Pufferteller soweit wie möglich anzuziehen, bei anderen Fahrzeugkombinationen (z.B. Güterzugwagen mit Tfz,..) ist max. eine Spindelumdrehung zulässig.", correct: null },
+          { text: "Zwischen Reisezugwagen, Reisezugwagen und Tfz oder Tfz max. 2,5 Spindelumdrehungen zulässig.", correct: null }
+        ]
+      },
+      {
+        page: 27, id: "3868", type: "Multiple Choice",
+        q: "Worauf ist beim Kuppeln von Triebfahrzeug mit Wagenzug zu achten?",
+        options: [
+          { text: "Hauptluftleitung und Hauptluftbehälterleitung beim Triebfahrzeug kurz öffnen. (ausblasen)", correct: null },
+          { text: "Schraubenkupplung des Wagen verwenden.", correct: null },
+          { text: "Schraubenkupplung des Triebfahrzeug verwenden.", correct: null },
+          { text: "Hauptluftleitung und Hauptluftbehälterleitung beim Wagen kurz öffnen. (ausblasen)", correct: null }
+        ]
+      },
+      {
+        page: 28, id: "4299", type: "Single Choice",
+        q: "Welche dieser Aussagen ist richtig?",
+        options: [
+          { text: "Endgültig abgestellte Fahrzeuge müssen sofort gesichert werden.", correct: null },
+          { text: "Endgültig abgestellte Fahrzeuge dürfen nur mit Hemmschuhen gesichert werden.", correct: null },
+          { text: "Endgültig abgestellte Fahrzeuge sind automatisch auf Dauer gesichert, da die Luft aus der HLL entwichen ist und die Bremsen dauerhaft angelegt sind.", correct: null },
+          { text: "Endgültig abgestellte Fahrzeuge können bis zu 30 Minuten nach dem Abstellen gesichert werden.", correct: null }
+        ]
+      },
+      {
+        page: 29, id: "3877", type: "Single Choice",
+        q: "In welcher Einheit wird die Festhaltekraft angegeben?",
+        options: [
+          { text: "Kilogramm.", correct: false },
+          { text: "Prozent.", correct: false },
+          { text: "Tonnen.", correct: false },
+          { text: "Kilonewton", correct: true }
+        ]
+      },
+      {
+        page: 30, id: "3874", type: "Multiple Choice",
+        q: "Für die Sicherung mit Druckluftbremse müssen folgende Bedingungen erfüllt sein?",
+        options: [
+          { text: "Mindestens 5 gebremste Wagen.", correct: true },
+          { text: "Wagengruppe mit Vollbremsung eingebremst.", correct: true },
+          { text: "Fahrzeuge müssen bewacht werden.", correct: false },
+          { text: "Triebfahrzeugführer muss Vollbremsung bestätigen.", correct: true },
+          { text: "Aus einer Zugfahrt kommend.", correct: true }
+        ]
+      },
+      {
+        page: 31, id: "3861", type: "Single Choice",
+        q: "Bei der vereinfachten Regel für das Sichern von Fahrzeugen ist in Neigungen von 5%‰ bis 10%  wie zu sichern?",
+        options: [
+          { text: "je 6 Achsen ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: true },
+          { text: "je 4 Achsen ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: false },
+          { text: "je 2 Achsen ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: false }
+        ]
+      },
+      {
+        page: 32, id: "3870", type: "Multiple Choice",
+        q: "Welche Aussage ist richtig?",
+        options: [
+          { text: "Nach Berührung der Pufferteller und waagrechter Spindel sind bei Reisezugwagen max. 2 Spindelumdrehungen zulässig.", correct: null },
+          { text: "Nach Berührung der Pufferteller und waagrechter Spindel ist bei Reisezugwagen max. 1 Spindelumdrehungen zulässig.", correct: null },
+          { text: "Nach Berührung der Pufferteller und waagrechter Spindel sind bei Güterzugwagen max. 2 Spindelumdrehungen zulässig.", correct: null },
+          { text: "Nach Berührung der Pufferteller und waagrechter Spindel ist bei Güterzugwagen max. 1 Spindelumdrehungen zulässig.", correct: null }
+        ]
+      },
+      {
+        page: 33, id: "3875", type: "Multiple Choice",
+        q: "Welche Aussagen zum Sichern mit Hemmschuhen treffen zu?",
+        options: [
+          { text: "Hemmschuhe werden grundsätzlich auf der Verschieberseite von der äußersten Achse beginnend aufgelegt.", correct: true },
+          { text: "Es müssen immer sperrbare Hemmschuhe verwendet werden.", correct: false },
+          { text: "Es dürfen auch leicht beschädigte Hemmschuhe verwendet werden.", correct: false },
+          { text: "Das Auflegen innerhalb eines Drehgestells ist grundsätzlich nicht erlaubt.", correct: false }
+        ]
+      },
+      {
+        page: 34, id: "3869", type: "Single Choice",
+        q: "Welche Aussage ist richtig?",
+        options: [
+          { text: "Beim Kuppeln wird die Schraubenkuppel als erste verbunden und als letzte getrennt.", correct: true },
+          { text: "Beim Kuppeln wird die Schraubenkuppel als letzte verbunden und als erste getrennt.", correct: false }
+        ]
+      },
+      {
+        page: 35, id: "4335", type: "Multiple Choice",
+        q: "Was ist beim Kuppeln von Fahrzeugen verboten?",
+        options: [
+          { text: "im Stillstand kuppeln", correct: false },
+          { text: "der Aufenthalt im Kuppelraum stehender Fahrzeuge beim Heranfahren eines Tfz mit Mittelpufferkupplung oder betriebsbereiter RK 900", correct: false },
+          { text: "auf Puffer und Zughaken zu stehen", correct: true },
+          { text: "zwischen den Fahrzeugen mitzulaufen", correct: false }
+        ]
+      },
+      {
+        page: 36, id: "3865", type: "Single Choice",
+        q: "Müssen vor dem Kuppeln des Tfz die Luftabsperrhähne der HLL und HBL kurz geöffnet werden?",
+        options: [
+          { text: "Nein", correct: null },
+          { text: "Ja", correct: null },
+          { text: "Nur bei Frost", correct: null },
+          { text: "Nur bei unsichtigen Wetter", correct: null }
+        ]
+      },
+      {
+        page: 37, id: "3867", type: "Single Choice",
+        q: "Bei der vereinfachten Regel für das Sichern von Fahrzeugen ist in Neigungen von 10% bis 15% wie zu sichern?",
+        options: [
+          { text: "je 4 Achsen ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: true },
+          { text: "je 2 Achsen ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: false },
+          { text: "je 6 Achsen ein Hemmschuh bei den schwersten Schienenfahrzeugen Richtung Gefälle.", correct: false }
+        ]
+      },
+      {
+        page: 38, id: "4296", type: "Single Choice",
+        q: "Wie ist die Reihenfolge beim Ankuppeln?",
+        options: [
+          { text: "Von außen nach innen.", correct: false },
+          { text: "UIC- Kabel als erstes.", correct: false },
+          { text: "Von innen nach außen.", correct: true },
+          { text: "Die Reihenfolge spielt keine Rolle.", correct: false }
+        ]
+      },
+      {
+        page: 39, id: "4352", type: "Multiple Choice",
+        q: "Die Fahrzeugsicherung umfasst im Wesentlichen?",
+        options: [
+          { text: "Sichern von Fahrzeugen", correct: true },
+          { text: "Entsichern von Fahrzeugen", correct: true },
+          { text: "Kuppeln von Fahrzeugen", correct: true },
+          { text: "Abstellen von Fahrzeugen", correct: false }
+        ]
+      },
+      {
+        page: 40, id: "4294", type: "Single Choice",
+        q: "Wenn in einem Bahnhof mit Hemmschuhen gesichert wird, wieviel KN darf maximal je Hemmschuh angerechnet werden?",
+        options: [
+          { text: "30 kN", correct: null },
+          { text: "50 kN", correct: null },
+          { text: "40 kN", correct: null },
+          { text: "20 kN", correct: null }
+        ]
+      },
+      {
+        page: 41, id: "4336", type: "Single Choice",
+        q: "Was muss bei Zügen alles gekuppelt werden?",
+        options: [
+          { text: "Nur die benötigten Kupplungen", correct: false },
+          { text: "Wie es im ZPA steht", correct: false },
+          { text: "Alle vorhandenen Kupplungen gegabelte Leitungen nur einfach", correct: true },
+          { text: "Alle vorhandenen Kupplungen", correct: false }
+        ]
+      },
+      {
+        page: 42, id: "3857", type: "Multiple Choice",
+        q: "Die Heizkupplung darf nur dann gelöst oder verbunden werden, wenn sie spannungsfrei ist. Wie kann dies sichergestellt werden?",
+        options: [
+          { text: "Durch die mündliche Bestätigung durch den Verschubleiter", correct: false },
+          { text: "Durch die schriftliche Bestätigung durch den Tfzf (Heizung ist aus)", correct: false },
+          { text: "Abschalten der Vorheizanlage am Heizständer, das blaue Licht muss erloschen sein und das Voltmeter muss auf 0 stehen.", correct: false },
+          { text: "Nachschauen, ob der Stromabnehmer gesenkt ist (bei E-Triebfahrzeug)", correct: false },
+          { text: "Durch die mündliche Bestätigung durch den Tfzf \"Heizung ist aus\"", correct: true }
+        ]
+      },
+      {
+        page: 43, id: "4312", type: "Single Choice",
+        q: "Ab welcher Neigung darf die vereinfachte Regel bei der Fahrzeugsicherung nicht mehr angewandt werden?",
+        options: [
+          { text: "ab 5%%", correct: null },
+          { text: "ab 21%%", correct: null },
+          { text: "über 15% ", correct: null },
+          { text: "ab 11%%", correct: null }
+        ]
+      },
+      {
+        page: 44, id: "4487", type: "Multiple Choice",
+        q: "Wann muss ein sperrbarer Hemmschuh verwendet werden?",
+        options: [
+          { text: "Während der Dienstruhe, auf Gleisen ohne Schutzweiche", correct: false },
+          { text: "Wenn es in der BSB steht", correct: false },
+          { text: "In unbesetzten, nicht fernbedienten Betriebsstellen", correct: true },
+          { text: "Während der Dienstruhe, auf Gleisen mit Sperrschuhen", correct: false },
+          { text: "Während der Dienstruhe, auf Gleisen ohne Sperrschuh", correct: true }
+        ]
+      },
+      {
+        page: 45, id: "3871", type: "Multiple Choice",
+        q: "Verbinden und trennen von UIC Leitungen. Worauf ist zu achten?",
+        options: [
+          { text: "Das Trennen der UIC Leitung darf erst nach Aufforderung des Triebfahrzeugführer erfolgen.", correct: true },
+          { text: "Die Zugheizung muss ausgeschaltet werden.", correct: false },
+          { text: "Die Zustimmung vom Fahrdienstleiter muss eingeholt werden.", correct: false },
+          { text: "UIC Leitungen werden im Wagenzug grundsätzlich doppelt gekuppelt.", correct: true }
+        ]
+      },
+      {
+        page: 46, id: "4378", type: "Single Choice",
+        q: "Aus welcher Unterlage geht die Neigung eines Gleises zwischen zwei Bahnhöfen hervor?",
+        options: [
+          { text: "Streckenliste Spalte 5", correct: null },
+          { text: "Streckenliste Spalte 1", correct: null },
+          { text: "Fahrplan", correct: null }
+        ]
+      },
+      {
+        page: 47, id: "4300", type: "Single Choice",
+        q: "Was ist die Zugsammelschiene?",
+        options: [
+          { text: "Es werden alle Daten des Zuges gesammelt.", correct: false },
+          { text: "Ein Abstellgleis wo Züge gesammelt abgestellt werden.", correct: false },
+          { text: "Die elektrische Leitung, die den Zug mit Energie versorgt.", correct: true }
+        ]
+      },
+      {
+        page: 48, id: "3862", type: "Single Choice",
+        q: "Beim Sichern einer Wagengruppe mit der Druckluftbremse (max. 1 Stunde), die mit einer Vollbremsung eingebremst ist, sind wie viele gebremste Fahrzeuge erforderlich?",
+        options: [
+          { text: "mindestens 3 gebremste Fahrzeuge.", correct: null },
+          { text: "mindestens 4 gebremste Fahrzeuge.", correct: null },
+          { text: "mindestens 5 gebremste Fahrzeuge.", correct: null }
+        ]
+      },
+      {
+        page: 49, id: "3872", type: "Multiple Choice",
+        q: "Wie erfolgt die Versorgung der Fahrzeuge mit elektrischer Energie über die Zugsammelschiene?",
+        options: [
+          { text: "Aus der Oberleitung über ein E-Triebfahrzeug.", correct: true },
+          { text: "Von einem Generator (V-Triebfahrzeug)", correct: true },
+          { text: "Von einem eingebauten Stromspeicher.", correct: false },
+          { text: "Aus einer elektrischen Vorheizanlage.", correct: true }
+        ]
+      },
+      {
+        page: 50, id: "3873", type: "Single Choice",
+        q: "Der Triebfahrzeugführer meldet dir \"Heizung ist aus\". Welche Überprüfung muss vor dem Trennen der Zugsammelschiene zusätzlich erfolgen?",
+        options: [
+          { text: "Überprüfen ob der Stromabnehmer gesenkt wurde.", correct: true },
+          { text: "Personen im Umkreis von 20 Meter warnen.", correct: false },
+          { text: "Warten bis der Triebfahrzeugführer das Triebfahrzeug verlassen hat.", correct: false },
+          { text: "Achtungspfiff abgeben.", correct: false }
+        ]
+      }
+    ];
+
+    let activeSlice = [];
+    let currentIndex = 0;
+    let answers = {};
+    let lastRange = [0, 30];
+
+    const menuView = document.getElementById("menuView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const homeBtn = document.getElementById("homeBtn");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+
+    function showMenu() {
+      menuView.classList.remove("hidden");
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      homeBtn.classList.add("hidden");
+      headerSubtitle.textContent = "Quiz-Trainer · Mobile Darkmode";
+    }
+
+    function startUnit(start, end) {
+      lastRange = [start, end];
+      activeSlice = QUESTIONS.slice(start, end);
+      currentIndex = 0;
+      answers = {};
+
+      activeSlice.forEach((item, idx) => {
+        answers[idx] = item.type === "Multiple Choice" ? [] : null;
+      });
+
+      menuView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      homeBtn.classList.remove("hidden");
+      headerSubtitle.textContent = `Fragen ${start + 1}–${end} (${activeSlice.length})`;
+
+      renderQuestion();
+    }
+
+    function restartCurrentUnit() {
+      startUnit(lastRange[0], lastRange[1]);
+    }
+
+    function isAnswered(idx) {
+      const q = activeSlice[idx];
+      const a = answers[idx];
+      if (!q) return false;
+      if (q.type === "Single Choice") return a !== null && a !== undefined;
+      if (q.type === "Multiple Choice") return Array.isArray(a) && a.length > 0;
+      return false;
+    }
+
+    function updateProgress() {
+      const total = activeSlice.length;
+      document.getElementById("progressText").textContent = `Frage ${currentIndex + 1} von ${total}`;
+      const countAnswered = activeSlice.reduce((acc, _, i) => acc + (isAnswered(i) ? 1 : 0), 0);
+      document.getElementById("answeredText").textContent = `${countAnswered} beantwortet`;
+      document.getElementById("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    }
+
+    function renderQuestion() {
+      updateProgress();
+      const q = activeSlice[currentIndex];
+      const idx = currentIndex;
+
+      document.getElementById("qNumberBadge").textContent = `Seite ${q.page}/51`;
+      document.getElementById("qIdBadge").textContent = `FrageID: ${q.id}`;
+      document.getElementById("qTypeBadge").textContent = q.type;
+      document.getElementById("questionText").textContent = q.q;
+
+      const container = document.getElementById("answerContainer");
+      container.innerHTML = "";
+
+      const list = document.createElement("div");
+      list.className = "options-list";
+
+      if (q.type === "Single Choice") {
+        q.options.forEach((opt, oIdx) => {
+          const checked = answers[idx] === oIdx;
+          const row = document.createElement("label");
+          row.className = "option-item" + (checked ? " selected" : "");
+          row.innerHTML = `
+            <input type="radio" name="q_${idx}" ${checked ? "checked" : ""} />
+            <span class="option-label">${escapeHtml(opt.text)}</span>
+          `;
+          row.addEventListener("click", () => {
+            answers[idx] = oIdx;
+            renderQuestion();
+          });
+          list.appendChild(row);
+        });
+      } else {
+        const selectedArr = answers[idx] || [];
+        q.options.forEach((opt, oIdx) => {
+          const checked = selectedArr.includes(oIdx);
+          const row = document.createElement("label");
+          row.className = "option-item" + (checked ? " selected" : "");
+          row.innerHTML = `
+            <input type="checkbox" ${checked ? "checked" : ""} />
+            <span class="option-label">${escapeHtml(opt.text)}</span>
+          `;
+          row.addEventListener("click", (e) => {
+            e.preventDefault();
+            const current = new Set(answers[idx] || []);
+            if (current.has(oIdx)) current.delete(oIdx);
+            else current.add(oIdx);
+            answers[idx] = Array.from(current).sort((a, b) => a - b);
+            renderQuestion();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      container.appendChild(list);
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === activeSlice.length - 1 ? "Auswertung anzeigen" : "Weiter";
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextOrFinish() {
+      if (currentIndex < activeSlice.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function evaluateQuestion(q, userAns) {
+      const hasExplicitTrue = q.options.some(o => o.correct === true);
+      const anyNull = q.options.some(o => o.correct === null);
+
+      if (!hasExplicitTrue && anyNull) {
+        return {
+          status: "unverified",
+          expectedText: "Im PDF-Textauszug keine ☑-Markierung erkannt (ggf. Grafik/Lösungsblatt prüfen)",
+          userText: formatUserOptions(q, userAns)
+        };
+      }
+
+      const correctIndices = q.options
+        .map((o, i) => (o.correct === true ? i : -1))
+        .filter(i => i !== -1);
+
+      if (q.type === "Single Choice") {
+        const isOk = userAns !== null && correctIndices.includes(userAns);
+        return {
+          status: isOk ? "correct" : "wrong",
+          expectedText: correctIndices.map(i => q.options[i].text).join(" / "),
+          userText: formatUserOptions(q, userAns)
+        };
+      } else {
+        const chosen = Array.isArray(userAns) ? [...userAns].sort((a, b) => a - b) : [];
+        const target = [...correctIndices].sort((a, b) => a - b);
+        const isOk = chosen.length === target.length && chosen.every((v, i) => v === target[i]);
+        return {
+          status: isOk ? "correct" : "wrong",
+          expectedText: target.length ? target.map(i => q.options[i].text).join(" | ") : "Keine",
+          userText: formatUserOptions(q, chosen)
+        };
+      }
+    }
+
+    function formatUserOptions(q, ans) {
+      if (q.type === "Single Choice") {
+        return ans !== null && ans !== undefined && q.options[ans] ? q.options[ans].text : "Keine Auswahl";
+      }
+      if (!Array.isArray(ans) || ans.length === 0) return "Keine Auswahl";
+      return ans.map(i => q.options[i]?.text).filter(Boolean).join(" | ");
+    }
+
+    function showResult() {
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+
+      let correctCount = 0;
+      let gradableCount = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      activeSlice.forEach((q, idx) => {
+        const res = evaluateQuestion(q, answers[idx]);
+        if (res.status === "correct" || res.status === "wrong") {
+          gradableCount++;
+          if (res.status === "correct") correctCount++;
+        }
+
+        const item = document.createElement("div");
+        item.className = `review-item is-${res.status}`;
+        const statusLabel =
+          res.status === "correct" ? "Richtig" :
+          res.status === "wrong" ? "Falsch" : "Hinweis (PDF-Grafik)";
+
+        item.innerHTML = `
+          <div class="review-q">${idx + 1}. ${escapeHtml(q.q)} <span class="badge">${statusLabel}</span></div>
+          <div class="review-line"><strong>Deine Antwort:</strong> ${escapeHtml(res.userText)}</div>
+          <div class="review-line"><strong>Lösung / Info:</strong> ${escapeHtml(res.expectedText)}</div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      const percent = gradableCount > 0 ? Math.round((correctCount / gradableCount) * 100) : 0;
+      document.getElementById("scorePercent").textContent = `${percent}%`;
+      document.getElementById("scoreSub").textContent =
+        `${correctCount} von ${gradableCount} auswertbaren Fragen richtig (${activeSlice.length} Fragen gesamt)`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
